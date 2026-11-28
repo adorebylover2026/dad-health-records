@@ -131,7 +131,7 @@ function getExerciseData(){
 
 function fillExerciseData(data = {}){
   const exercise = data.exercise || {};
-
+alert("讀取到的運動項目：" + JSON.stringify(exercise.types));
   setSelected("exercise",exercise.types || []);
   setSelected("exerciseBefore",exercise.before || []);
   setSelected("exerciseAfter",exercise.after || []);
