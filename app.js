@@ -114,7 +114,44 @@ async function saveRecord(){
   catch(e){$("saveMsg").textContent="儲存失敗："+e.message;}
   finally{$("saveBtn").disabled=false;}
 }
-function fmtVitals(v){if(!v)return "—";const bp=(v.systolic||v.diastolic)?`${v.systolic??"—"}/${v.diastolic??"—"}`:"—";return `${bp} mmHg${v.pulse?` · 心跳 ${v.pulse}`:""}`;}
+function bpStatus(v){
+  if(!v || (v.systolic == null && v.diastolic == null)){
+    return "未測量";
+  }
+
+  const s = v.systolic == null ? null : Number(v.systolic);
+  const d = v.diastolic == null ? null : Number(v.diastolic);
+
+  if((s !== null && s >= 135) || (d !== null && d >= 85)){
+    return "偏高";
+  }
+
+  if((s !== null && s < 90) || (d !== null && d < 60)){
+    return "偏低";
+  }
+
+  return "正常";
+}
+
+function bpBadge(v){
+  const status = bpStatus(v);
+  if(status === "未測量") return "";
+
+  const cls = status === "偏高" ? "bp-high"
+    : status === "偏低" ? "bp-low" : "bp-normal";
+
+  const emoji = status === "偏高" ? "🔴"
+    : status === "偏低" ? "🔵" : "🟢";
+
+  return `<span class="bp-status ${cls}">${emoji}${status}</span>`;
+}
+
+function fmtVitals(v){
+  if(!v)return "—";
+  const bp=(v.systolic||v.diastolic)
+    ?`${v.systolic??"—"}/${v.diastolic??"—"}`:"—";
+  return `${bp} mmHg${v.pulse?` · 心跳 ${v.pulse}`:""}`;
+}
 function recordSummary(d){
   const obs=Object.entries(d.observations||{})
     .filter(([,v])=>Array.isArray(v)?v.length>0:!!v)
@@ -132,7 +169,11 @@ async function loadHistory(){
     if(!cachedRecords.length){$("historyList").innerHTML='<p class="muted">目前還沒有紀錄。</p>';$("trendList").innerHTML="—";return;}
     $("historyList").innerHTML=cachedRecords.map(d=>`<div class="history-item">
       <div class="history-date">${esc(d.date)}　${esc(d.recorder||"未填記錄者")}</div>
-      <div class="history-meta">早上 ${esc(fmtVitals(d.morning))}<br>晚上 ${esc(fmtVitals(d.evening))}<br>${esc(recordSummary(d)||"未填觀察項目")}</div>
+      <div class="history-meta">
+  早上 ${esc(fmtVitals(d.morning))} ${bpBadge(d.morning)}<br>
+  晚上 ${esc(fmtVitals(d.evening))} ${bpBadge(d.evening)}<br>
+  ${esc(recordSummary(d)||"未填觀察項目")}
+</div>
       <div class="history-actions"><button class="mini" data-edit="${esc(d.date)}">查看／修改</button></div>
     </div>`).join("");
     $("historyList").querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>{$("recordDate").value=b.dataset.edit;switchTab("entry");loadRecordForDate();window.scrollTo({top:0,behavior:"smooth"});}));
