@@ -103,7 +103,7 @@ function switchTab(tab){
 $("loginBtn").addEventListener("click",async()=>{
   $("loginMsg").textContent="登入中…";
   try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value);}
-  catch(e){$("loginMsg").textContent="登入失敗，請確認帳號密碼及 Firebase 設定。";}
+  catch(e){$("loginMsg").textContent="登入失敗："+e.code+"："+e.message;}
 });
 $("logoutBtn").addEventListener("click",()=>auth.signOut());
 $("saveBtn").addEventListener("click",saveRecord);
