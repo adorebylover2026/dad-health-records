@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#315b50">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="爸爸健康紀錄">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>爸爸每日健康紀錄</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div><div class="eyebrow">FAMILY CARE</div><h1>爸爸健康紀錄</h1></div>
+      <button id="logoutBtn" class="quiet hidden">登出</button>
+    </header>
+
+    <section id="loginView" class="panel login-panel">
+      <div class="brand-mark">♡</div>
+      <h2>家人登入</h2>
+      <p class="muted">登入後即可填寫及查看全家共享的健康紀錄。</p>
+      <label>電子郵件<input id="email" type="email" autocomplete="username" placeholder="輸入家庭帳號 Email"></label>
+      <label>密碼<input id="password" type="password" autocomplete="current-password" placeholder="輸入密碼"></label>
+      <button id="loginBtn" class="primary full">登入健康紀錄</button>
+      <p id="loginMsg" class="message"></p>
+      <p class="tiny muted">尚未設定 Firebase 網頁連線資料時，請先依 ZIP 內的設定說明完成連線。</p>
+    </section>
+
+    <main id="mainView" class="hidden">
+      <nav class="tabs">
+        <button class="tab active" data-tab="entry">今日填寫</button>
+        <button class="tab" data-tab="history">歷史紀錄</button>
+      </nav>
+
+      <section id="entryTab">
+        <div class="date-card">
+          <div><span class="eyebrow">DAILY RECORD</span><h2>每日照護紀錄</h2></div>
+          <input id="recordDate" type="date" aria-label="紀錄日期">
+        </div>
+        <div class="panel">
+          <h3>基本資料</h3>
+          <div class="grid2">
+            <label>記錄者<input id="recorder" type="text" placeholder="例如：媽媽"></label>
+            <label>今日體重（kg）<input id="weight" type="number" inputmode="decimal" step="0.1" placeholder="選填"></label>
+            <label>睡眠（小時）<input id="sleep" type="number" inputmode="decimal" step="0.5" placeholder="選填"></label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>一、每天早晚測量</h3>
+          <div class="vital-block">
+            <h4>☀️ 早上</h4>
+            <div class="grid2">
+              <label>收縮壓（mmHg）<input id="amSys" type="number" inputmode="numeric" placeholder="例如 130"></label>
+              <label>舒張壓（mmHg）<input id="amDia" type="number" inputmode="numeric" placeholder="例如 80"></label>
+              <label>體溫（°C）<input id="amTemp" type="number" inputmode="decimal" step="0.1" placeholder="選填"></label>
+              <label>血氧（%）<input id="amO2" type="number" inputmode="numeric" placeholder="選填"></label>
+              <label>心跳（次／分）<input id="amPulse" type="number" inputmode="numeric" placeholder="選填"></label>
+            </div>
+          </div>
+          <div class="vital-block">
+            <h4>🌙 晚上</h4>
+            <div class="grid2">
+              <label>收縮壓（mmHg）<input id="pmSys" type="number" inputmode="numeric" placeholder="例如 130"></label>
+              <label>舒張壓（mmHg）<input id="pmDia" type="number" inputmode="numeric" placeholder="例如 80"></label>
+              <label>體溫（°C）<input id="pmTemp" type="number" inputmode="decimal" step="0.1" placeholder="選填"></label>
+              <label>血氧（%）<input id="pmO2" type="number" inputmode="numeric" placeholder="選填"></label>
+              <label>心跳（次／分）<input id="pmPulse" type="number" inputmode="numeric" placeholder="選填"></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>二、今天的身體與精神狀況</h3>
+          <div id="observations"></div>
+        </div>
+
+        <div class="panel">
+          <h3>三、今天有沒有特別異常？</h3>
+          <div id="alerts" class="choices"></div>
+          <label class="other-label">其他異常<input id="otherAlert" type="text" placeholder="如有其他情況請填寫"></label>
+          <label>備註<textarea id="notes" rows="3" placeholder="記錄今天的特殊情況、用藥或就醫資訊…"></textarea></label>
+        </div>
+
+        <div class="warning">
+          <strong>照護提醒</strong>
+          <p>突然嘴歪、單側無力、說話突然異常、叫不醒或呼吸困難，立即打 119。</p>
+          <p>爸爸曾有進食咳嗽，吞嚥安全未確認前，請依醫療團隊指示進食，不要自行測試喝水或餵食。</p>
+          <small>本表供家屬觀察紀錄，不能取代醫師診斷；血糖等檢查依醫囑進行。</small>
+        </div>
+        <button id="saveBtn" class="primary full save">儲存今日紀錄</button>
+        <p id="saveMsg" class="message"></p>
+      </section>
+
+      <section id="historyTab" class="hidden">
+        <div class="date-card"><div><span class="eyebrow">FAMILY HISTORY</span><h2>歷史紀錄</h2></div><button id="printBtn" class="secondary">列印／存成 PDF</button></div>
+        <div class="panel">
+          <div class="history-head"><h3>所有紀錄</h3><button id="refreshBtn" class="quiet">重新整理</button></div>
+          <div id="historyList"><p class="muted">登入後載入紀錄…</p></div>
+        </div>
+        <div class="panel">
+          <h3>血壓紀錄趨勢</h3>
+          <p class="tiny muted">顯示已填寫的早上與晚上血壓，僅供回診整理參考。</p>
+          <div id="trendList"></div>
+        </div>
+      </section>
+    </main>
+    <footer>爸爸每日健康紀錄 · 家庭照護使用</footer>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

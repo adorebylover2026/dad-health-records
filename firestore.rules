@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /health_records/{recordId} {
+      allow read, create, update, delete: if request.auth != null
+        && request.auth.uid == "ciHTx2myQGeF1x67MBkNXZyoLSi1";
+    }
+  }
+}

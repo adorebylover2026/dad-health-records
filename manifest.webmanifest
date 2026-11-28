@@ -1,0 +1,22 @@
+{
+  "name": "爸爸每日健康紀錄",
+  "short_name": "爸爸健康紀錄",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f4",
+  "theme_color": "#315b50",
+  "description": "家庭共享的每日健康照護紀錄",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
