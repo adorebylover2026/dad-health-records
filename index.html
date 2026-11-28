@@ -79,8 +79,132 @@
           <div id="observations"></div>
         </div>
 
+<div class="panel">
+  <h3>三、每日運動紀錄</h3>
+
+  <div class="vital-block">
+    <h4>🏃 運動項目（可複選）</h4>
+    <div id="exerciseChoices" class="choices">
+      <label class="choice">
+        <input type="checkbox" name="exercise" value="散步">
+        <span>散步</span>
+      </label>
+      <label class="choice">
+        <input type="checkbox" name="exercise" value="超慢跑">
+        <span>超慢跑</span>
+      </label>
+      <label class="choice">
+        <input type="checkbox" name="exercise" value="室內走路">
+        <span>室內走路</span>
+      </label>
+      <label class="choice">
+        <input type="checkbox" name="exercise" value="伸展運動">
+        <span>伸展運動</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="vital-block">
+    <h4>⏱ 運動時間</h4>
+    <label>運動分鐘數
+      <input id="exerciseMinutes" type="number"
+        min="0" step="1" inputmode="numeric"
+        placeholder="例如：20">
+    </label>
+  </div>
+
+  <div class="vital-block">
+    <h4>💪 運動強度</h4>
+    <div id="exerciseIntensity" class="choices">
+      <label class="choice">
+        <input type="radio" name="exerciseIntensity" value="輕度">
+        <span>輕度</span>
+      </label>
+      <label class="choice">
+        <input type="radio" name="exerciseIntensity" value="中度">
+        <span>中度</span>
+      </label>
+      <label class="choice">
+        <input type="radio" name="exerciseIntensity" value="稍微吃力">
+        <span>稍微吃力</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="vital-block">
+    <h4>🌤 運動前身體狀況（可複選）</h4>
+    <div class="choices">
+      <label class="choice">
+        <input type="checkbox" name="exerciseBefore" value="精神良好">
+        <span>精神良好</span>
+      </label>
+      <label class="choice">
+        <input type="checkbox" name="exerciseBefore" value="容易疲累">
+        <span>容易疲累</span>
+      </label>
+      <label class="choice">
+        <input type="checkbox" name="exerciseBefore" value="腳麻或刺痛">
+        <span>腳麻或刺痛</span>
+      </label>
+      <label class="choice">
+        <input type="checkbox" name="exerciseBefore" value="頭暈">
+        <span>頭暈</span>
+      </label>
+      <label class="choice">
+        <input type="checkbox" name="exerciseBefore" value="呼吸不順">
+        <span>呼吸不順</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="vital-block">
+    <h4>🌙 運動後身體狀況（可複選）</h4>
+    <div class="choices">
+      <label class="choice">
+        <input type="checkbox" name="exerciseAfter" value="精神良好">
+        <span>精神良好</span>
+      </label>
+      <label class="choice">
+        <input type="checkbox" name="exerciseAfter" value="容易疲累">
+        <span>容易疲累</span>
+      </label>
+      <label class="choice">
+        <input type="checkbox" name="exerciseAfter" value="腳麻或刺痛">
+        <span>腳麻或刺痛</span>
+      </label>
+      <label class="choice">
+        <input type="checkbox" name="exerciseAfter" value="頭暈">
+        <span>頭暈</span>
+      </label>
+      <label class="choice">
+        <input type="checkbox" name="exerciseAfter" value="呼吸不順">
+        <span>呼吸不順</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="vital-block">
+    <h4>👨‍👩‍👧 陪同與協助</h4>
+    <div class="choices">
+      <label class="choice">
+        <input type="checkbox" id="exerciseCompanion">
+        <span>有人在旁陪同</span>
+      </label>
+      <label class="choice">
+        <input type="checkbox" id="exerciseSupport">
+        <span>需要攙扶</span>
+      </label>
+    </div>
+  </div>
+
+  <label>運動備註
+    <textarea id="exerciseNotes" rows="2"
+      placeholder="例如：散步20分鐘，中途休息一次…"></textarea>
+  </label>
+</div>
+
         <div class="panel">
-          <h3>三、今天有沒有特別異常？</h3>
+          <h3>四、今天有沒有特別異常？</h3>
           <div id="alerts" class="choices"></div>
           <label class="other-label">其他異常<input id="otherAlert" type="text" placeholder="如有其他情況請填寫"></label>
           <label>備註<textarea id="notes" rows="3" placeholder="記錄今天的特殊情況、用藥或就醫資訊…"></textarea></label>
