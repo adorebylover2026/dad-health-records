@@ -12,3 +12,26 @@ label{display:block;font-weight:650;font-size:14px;margin:12px 0;color:#394740}i
 .save{margin-top:8px;min-height:56px;font-size:17px}.history-head{display:flex;justify-content:space-between;align-items:center}.history-item{padding:14px 0;border-top:1px solid var(--line)}.history-item:first-child{border-top:0}.history-date{font-weight:800;color:var(--green)}.history-meta{font-size:13px;color:var(--muted);margin-top:5px}.history-actions{display:flex;gap:8px;margin-top:8px}.mini{border:0;border-radius:9px;padding:8px 11px;background:var(--green2);color:var(--green);font-weight:700}.trend-row{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);font-size:14px}footer{text-align:center;color:#87948d;font-size:12px;padding:24px 0 10px}
 @media(max-width:420px){#app{padding-left:12px;padding-right:12px}.panel{padding:15px}.grid2{gap:2px 8px}.date-card{align-items:flex-start;flex-direction:column}.date-card input{max-width:none}.choices{grid-template-columns:1fr 1fr}.choice{font-size:14px;padding:10px}}
 @media print{body{background:#fff}#app{max-width:none;padding:0}.topbar,.tabs,#entryTab,.date-card button,footer{display:none!important}#historyTab{display:block!important}.panel{box-shadow:none;break-inside:avoid}.history-actions{display:none}.history-item{break-inside:avoid}}
+.bp-status{
+  display:inline-block;
+  padding:3px 9px;
+  margin:3px 0;
+  border-radius:8px;
+  font-size:0.85em;
+  font-weight:700;
+}
+
+.bp-high{
+  color:#c62828;
+  background:#ffebee;
+}
+
+.bp-normal{
+  color:#2e7d32;
+  background:#e8f5e9;
+}
+
+.bp-low{
+  color:#1565c0;
+  background:#e3f2fd;
+}
