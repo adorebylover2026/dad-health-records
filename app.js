@@ -131,7 +131,7 @@ function getExerciseData(){
 
 function fillExerciseData(data = {}){
   const exercise = data.exercise || {};
-alert("讀取到的運動項目：" + JSON.stringify(exercise.types));
+
   setSelected("exercise",exercise.types || []);
   setSelected("exerciseBefore",exercise.before || []);
   setSelected("exerciseAfter",exercise.after || []);
@@ -276,7 +276,7 @@ async function saveRecord(){
   }
 
   const data = collect();
-alert("運動資料：" + JSON.stringify(data.exercise));
+
   $("saveBtn").disabled = true;
   $("saveMsg").textContent = "正在儲存…";
 
