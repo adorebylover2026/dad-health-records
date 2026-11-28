@@ -276,7 +276,7 @@ async function saveRecord(){
   }
 
   const data = collect();
-
+console.log("運動資料檢查：", data.exercise);
   $("saveBtn").disabled = true;
   $("saveMsg").textContent = "正在儲存…";
 
