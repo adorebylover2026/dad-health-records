@@ -16,8 +16,9 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function buildChoices(){
   $("observations").innerHTML=observationGroups.map(([title,opts],i)=>`
     <div class="obs-row"><div class="obs-title">${title}</div><div class="choices">
-    ${opts.map((v,j)=>`<label class="choice"><input type="radio" name="obs${i}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join("")}
+    ${opts.map(v=>`<label class="choice"><input type="checkbox" name="obs${i}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join("")}
     </div></div>`).join("");
+
   $("alerts").innerHTML=alerts.map((v,i)=>`<label class="choice"><input type="checkbox" id="alert${i}"><span>${v}</span></label>`).join("");
 }
 function configReady(){
@@ -40,17 +41,49 @@ function initFirebase(){
 }
 function getValue(id){const v=$(id).value;return v===""?null:Number(v);}
 function setValue(id,v){$(id).value=v??"";}
-function getSelected(name){return document.querySelector(`input[name="${name}"]:checked`)?.value||"";}
-function setSelected(name,value){document.querySelectorAll(`input[name="${name}"]`).forEach(x=>x.checked=x.value===value);}
+function getSelected(name){
+  return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value);
+}
+
+function setSelected(name,values){
+  if(!Array.isArray(values)) values=values?[values]:[];
+  document.querySelectorAll(`input[name="${name}"]`).forEach(x=>{
+    x.checked=values.includes(x.value);
+  });
+}
 function collect(){
-  const observations={};observationGroups.forEach(([title],i)=>observations[title]=getSelected(`obs${i}`));
+  const observations={};
+  observationGroups.forEach(([title],i)=>{
+    observations[title]=getSelected(`obs${i}`);
+  });
+
   const selectedAlerts=alerts.filter((_,i)=>$(`alert${i}`).checked);
+
   return {
-    date:$("recordDate").value,recorder:$("recorder").value.trim(),weight:getValue("weight"),sleep:getValue("sleep"),
-    morning:{systolic:getValue("amSys"),diastolic:getValue("amDia"),temperature:getValue("amTemp"),oxygen:getValue("amO2"),pulse:getValue("amPulse")},
-    evening:{systolic:getValue("pmSys"),diastolic:getValue("pmDia"),temperature:getValue("pmTemp"),oxygen:getValue("pmO2"),pulse:getValue("pmPulse")},
-    observations,alerts:selectedAlerts,otherAlert:$("otherAlert").value.trim(),notes:$("notes").value.trim(),
-    updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:currentUser.email||"家庭成員"
+    date:$("recordDate").value,
+    recorder:$("recorder").value.trim(),
+    weight:getValue("weight"),
+    sleep:getValue("sleep"),
+    morning:{
+      systolic:getValue("amSys"),
+      diastolic:getValue("amDia"),
+      temperature:getValue("amTemp"),
+      oxygen:getValue("amO2"),
+      pulse:getValue("amPulse")
+    },
+    evening:{
+      systolic:getValue("pmSys"),
+      diastolic:getValue("pmDia"),
+      temperature:getValue("pmTemp"),
+      oxygen:getValue("pmO2"),
+      pulse:getValue("pmPulse")
+    },
+    observations,
+    alerts:selectedAlerts,
+    otherAlert:$("otherAlert").value.trim(),
+    notes:$("notes").value.trim(),
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
+    updatedBy:currentUser.email||"家庭成員"
   };
 }
 function clearForm(){
@@ -62,7 +95,10 @@ function fillForm(d){
   ["recorder","weight","sleep","otherAlert","notes"].forEach(id=>setValue(id,d[id]));
   [["amSys",d.morning?.systolic],["amDia",d.morning?.diastolic],["amTemp",d.morning?.temperature],["amO2",d.morning?.oxygen],["amPulse",d.morning?.pulse],
    ["pmSys",d.evening?.systolic],["pmDia",d.evening?.diastolic],["pmTemp",d.evening?.temperature],["pmO2",d.evening?.oxygen],["pmPulse",d.evening?.pulse]].forEach(([id,v])=>setValue(id,v));
-  observationGroups.forEach(([title],i)=>setSelected(`obs${i}`,d.observations?.[title]||""));
+  observationGroups.forEach(([title],i)=>{
+  const oldValue=d.observations?.[title]||[];
+  setSelected(`obs${i}`,oldValue);
+});
   alerts.forEach((a,i)=>$(`alert${i}`).checked=(d.alerts||[]).includes(a));
 }
 async function loadRecordForDate(){
@@ -79,7 +115,14 @@ async function saveRecord(){
   finally{$("saveBtn").disabled=false;}
 }
 function fmtVitals(v){if(!v)return "—";const bp=(v.systolic||v.diastolic)?`${v.systolic??"—"}/${v.diastolic??"—"}`:"—";return `${bp} mmHg${v.pulse?` · 心跳 ${v.pulse}`:""}`;}
-function recordSummary(d){const obs=Object.entries(d.observations||{}).filter(([,v])=>v).map(([k,v])=>`${k}：${v}`).join("、");return `${obs}${d.alerts?.length?`；異常：${d.alerts.join("、")}`:""}`;}
+function recordSummary(d){
+  const obs=Object.entries(d.observations||{})
+    .filter(([,v])=>Array.isArray(v)?v.length>0:!!v)
+    .map(([k,v])=>`${k}：${Array.isArray(v)?v.join("、"):v}`)
+    .join("、");
+
+  return `${obs}${d.alerts?.length?`；異常：${d.alerts.join("、")}`:""}`;
+}
 async function loadHistory(){
   if(!db)return;
   $("historyList").innerHTML='<p class="muted">載入中…</p>';
