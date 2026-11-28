@@ -153,9 +153,9 @@ function fillExerciseData(data = {}){
 function collect(){
   const observations = {};
 
-  observationGroups.forEach(([title],i=>{
-    observations[title] = getSelected(`obs${i}`);
-  });
+  observationGroups.forEach(([title],i)=>{
+  observations[title] = getSelected(`obs${i}`);
+});
 
   const selectedAlerts = alerts.filter((_,i)=>$(`alert${i}`).checked);
 
